@@ -1,0 +1,21 @@
+-- FOR testing not for production
+php artisan serve --port 8028
+
+---mac command
+while true; do 
+ ssh -p 443 -R0:localhost:8028 -Llocalhost:4328:localhost:4300 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 v386d8yxTSv+force@pro.pinggy.io ; 
+sleep 10; done
+
+--windows command
+FOR /L %N IN () DO (
+ ssh -p 443 -R0:127.0.0.1:8028 -L127.0.0.1:4328:localhost:4300 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 v386d8yxTSv+force@pro.pinggy.io
+timeout /t 10)
+
+php artisan optimize:clear
+php artisan config:cache
+php artisan event:cache
+chmod -R 777 storage bootstrap/cache
+
+-- windows for cron + queue worker (single bat file - runs both)
+-- Just double-click queue-worker.bat or run:
+queue-worker.bat
